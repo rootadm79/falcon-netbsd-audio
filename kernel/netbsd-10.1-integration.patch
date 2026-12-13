@@ -1,0 +1,29 @@
+This patch integrates falcon_audio.c into the NetBSD 10.1 Atari tree.
+Copy falcon_audio.c to sys/arch/atari/dev/ first, then apply from the source root.
+
+--- a/sys/arch/atari/atari/autoconf.c
++++ b/sys/arch/atari/atari/autoconf.c
+@@ -329,2 +329,4 @@
+ 	config_found(self, __UNCONST("ncrscsi") , simple_devprint, CFARGS_NONE);
++	config_found(self, __UNCONST("falcon_audio"), simple_devprint,
++	    CFARGS_NONE);
+ 	config_found(self, __UNCONST("nvr")     , simple_devprint, CFARGS_NONE);
+
+--- a/sys/arch/atari/conf/files.atari
++++ b/sys/arch/atari/conf/files.atari
+@@ -31,2 +31,7 @@
+ attach	clock at mainbus
+ file	arch/atari/dev/clock.c
++
++# Falcon DMA audio output
++device	falcon_audio: audiobus
++attach	falcon_audio at mainbus
++file	arch/atari/dev/falcon_audio.c falcon_audio
+
+--- a/sys/arch/atari/conf/FALCON
++++ b/sys/arch/atari/conf/FALCON
+@@ -77,2 +77,4 @@
+ ncrscsi0 at mainbus0 # NCR5380 SCSI driver
++falcon_audio0 at mainbus0 # Falcon DMA audio output
++audio* at audiobus?
+ zs0 at mainbus0 # Serial support through 8530
