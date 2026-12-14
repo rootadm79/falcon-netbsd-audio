@@ -241,3 +241,10 @@ Pass, fail, or inconclusive and why:
 - Added the playback-only `audio(4)` driver in `kernel/falcon_audio.c` and the Atari attachment/configuration changes in `kernel/netbsd-10.1-integration.patch`. It uses the internal clock, 16-bit signed big-endian stereo PCM at 49,170 Hz, ST-RAM buffers, the 24-bit DMA position counter, and bounded polling callbacks. It provides stereo DAC attenuation controls. Capture and external-clock selection are excluded.
 - The driver and dedicated kernel built and linked with `-O2 -Werror`. Build ID: `NetBSD 10.1 (FALCON_AUDIO_PLAYBACK) #2`; MD5 `42b5f80be5756376a146a402e73a33c9`. Kernel path on the Falcon: `/usr/src/sys/arch/atari/compile/FALCON_AUDIO_PLAYBACK/netbsd`.
 - The embedded config was checked: it attaches `falcon_audio0 at mainbus0` and `audio* at audiobus?`; the old `fadiag` allocation-test pseudo-device is absent. The image is staged separately at `/netbsd.audio-playback-20261123` with a checksum matching the build output. It has not replaced `/netbsd` or been booted. Next is a bounded ordinary userspace PCM playback check through the headphone jack, followed by callback progression, clean stop, and reopen checks.
+
+## Runtime attachment check — 14 December 2026
+
+- The Falcon was reachable over the existing SSH master and reported `NetBSD falcon 10.1 NetBSD 10.1 (FALCON_AUDIO_PLAYBACK) #8` from `uname -a`.
+- Read-only `/usr/bin/audioctl -a` reported `name=Falcon DMA`, `version=1.0`, and `config=internal-clock`. The advertised formats include `slinear_be:16*` (signed 16-bit big-endian PCM). At the time of capture `play.open=0` and `play.active=0`.
+- This confirms that the playback driver is booted, attached to `audio(4)`, and advertises its intended PCM format. It does not yet verify an ordinary userspace stream, DMA callback/refill cadence, or stop/reopen behavior. External-clock selection and audio capture remain outside the driver scope.
+- The project owner reports using the Falcon's USB and audio support for several days with very stable operation. This is useful field experience on this machine; workload details and broader hardware coverage have not been recorded.

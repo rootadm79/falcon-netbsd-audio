@@ -23,9 +23,14 @@ smoothly on a CT60 Falcon, but that player is separate from this driver.
 The low-level DMA path has been measured on the target Falcon, and a bounded
 tone was heard using the internal clock. The playback-only `audio(4)` driver
 and NetBSD 10.1 Atari kernel integration have been written and compiled with
-`-O2 -Werror` on the Falcon. The dedicated kernel linked successfully but has
-not yet been booted, so normal `audio(4)` playback, callback behavior under
-load, and clean stop/reopen behavior still need hardware validation.
+`-O2 -Werror` on the Falcon. Kernel `FALCON_AUDIO_PLAYBACK #8` is now booted;
+`audioctl -a` reports the `Falcon DMA` device, its `internal-clock` config, and
+support for signed 16-bit big-endian PCM. Playback was inactive at the time of
+that query. The project owner reports using the Falcon's USB and audio support
+for several days with very stable operation. The exact audio workloads and
+stress coverage are not recorded here. Ordinary userland playback through
+`audio(4)`, callback behavior under load, and clean stop/reopen behavior still
+need explicit validation.
 
 The implementation is an initial experimental contribution and is not yet
 ready to be treated as a supported NetBSD driver.
